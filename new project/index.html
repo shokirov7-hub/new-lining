@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Li‑Ning — Спортивный магазин</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #0b0b0c;
+        --bg-soft: #121214;
+        --text: #e9eaed;
+        --muted: #a0a4ab;
+        --brand: #ff1a2b; /* Li‑Ning красный */
+        --brand-700: #e01627;
+        --brand-900: #a90f1b;
+        --card: #15161a;
+        --stroke: #23252a;
+        --success: #00c853;
+        --warning: #ffb300;
+        --container: clamp(16rem, 92vw, 1200px);
+        --radius: 18px;
+        --shadow: 0 8px 24px rgba(0, 0, 0, 0.35), 0 2px 8px rgba(0, 0, 0, 0.25);
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, Ubuntu,
+          "Helvetica Neue", Arial;
+        color: var(--text);
+        background: radial-gradient(
+            1200px 600px at 80% -10%,
+            rgba(255, 26, 43, 0.12),
+            transparent 60%
+          ),
+          var(--bg);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+      img {
+        max-width: 100%;
+        display: block;
+      }
+      .container {
+        width: var(--container);
+        margin: 0 auto;
+      }
+
+      /* Top promo */
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        background: linear-gradient(90deg, var(--brand), #ff4d5a);
+        color: white;
+        font-weight: 600;
+        letter-spacing: 0.2px;
+      }
+      .topbar small {
+        opacity: 0.9;
+      }
+
+      /* Header */
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        backdrop-filter: saturate(1.2) blur(10px);
+        background: rgba(11, 11, 12, 0.6);
+        border-bottom: 1px solid var(--stroke);
+      }
+      .nav {
+        display: flex;
+        align-items: center;
+        gap: 1rem;
+        padding: 0.9rem 0;
+      }
+      .logo {
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+      .logo .mark {
+        width: 30px;
+        height: 18px;
+        position: relative;
+      }
+      .logo .mark:before,
+      .logo .mark:after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: conic-gradient(
+          from 210deg at 50% 50%,
+          var(--brand) 0 35%,
+          transparent 0 100%
+        );
+      }
+      .logo .mark:after {
+        filter: blur(6px);
+        opacity: 0.6;
+      }
+
+      .navlinks {
+        display: flex;
+        gap: 1rem;
+        margin-left: 1rem;
+      }
+      .navlinks a {
+        padding: 0.55rem 0.8rem;
+        border-radius: 999px;
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .navlinks a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .search {
+        margin-left: auto;
+        position: relative;
+        flex: 1;
+        max-width: 360px;
+      }
+      .search input {
+        width: 100%;
+        padding: 0.75rem 2.6rem 0.75rem 1rem;
+        border-radius: 999px;
+        background: #0f0f12;
+        border: 1px solid var(--stroke);
+        color: var(--text);
+      }
+      .search svg {
+        position: absolute;
+        right: 0.8rem;
+        top: 50%;
+        translate: 0 -50%;
+        opacity: 0.6;
+      }
+
+      .icons {
+        display: flex;
+        gap: 0.5rem;
+        margin-left: 1rem;
+      }
+      .iconbtn {
+        width: 42px;
+        height: 42px;
+        display: grid;
+        place-items: center;
+        border-radius: 999px;
+        border: 1px solid var(--stroke);
+        background: linear-gradient(180deg, #141418, #0e0e11);
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+      }
+      .iconbtn:hover {
+        border-color: #2d3036;
+      }
+
+      /* Mobile nav */
+      #menu-toggle {
+        display: none;
+      }
+      .hamburger {
+        display: none;
+        margin-left: 0.25rem;
+      }
+      @media (max-width: 900px) {
+        .nav {
+          padding: 0.8rem 0.5rem;
+        }
+        .navlinks {
+          display: none;
+        }
+        .search {
+          display: none;
+        }
+        .hamburger {
+          display: grid;
+        }
+      }
+
+      /* Drawer */
+      .drawer {
+        position: fixed;
+        inset: 0 0 0 auto;
+        width: min(86vw, 420px);
+        background: var(--bg-soft);
+        border-left: 1px solid var(--stroke);
+        translate: 100% 0;
+        transition: translate 0.28s ease;
+        z-index: 60;
+        display: flex;
+        flex-direction: column;
+      }
+      #menu-toggle:checked ~ .drawer {
+        translate: 0 0;
+      }
+      .drawer .head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 1rem 1.2rem;
+        border-bottom: 1px solid var(--stroke);
+      }
+      .drawer nav {
+        display: grid;
+        padding: 1rem;
+      }
+      .drawer a {
+        padding: 1rem;
+        border-radius: 12px;
+        color: var(--text);
+        border: 1px solid transparent;
+      }
+      .drawer a:hover {
+        background: #0f0f13;
+        border-color: #22252b;
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        isolation: isolate;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: 1.05fr 0.95fr;
+        gap: 2rem;
+        align-items: center;
+        padding: 3.6rem 0;
+      }
+      .badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.3rem 0.6rem;
+        border: 1px solid var(--stroke);
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--muted);
+        font-weight: 600;
+      }
+      .h1 {
+        font-size: clamp(2rem, 4vw + 1rem, 3.4rem);
+        line-height: 1.08;
+        margin: 0.8rem 0;
+        font-weight: 900;
+      }
+      .lead {
+        color: #c7cbd2;
+        max-width: 56ch;
+      }
+      .cta {
+        display: flex;
+        gap: 0.8rem;
+        margin-top: 1.4rem;
+      }
+      .btn {
+        padding: 0.9rem 1.1rem;
+        border-radius: 14px;
+        background: var(--brand);
+        color: white;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+        border: none;
+        box-shadow: var(--shadow);
+        cursor: pointer;
+      }
+      .btn:hover {
+        background: var(--brand-700);
+      }
+      .btn.ghost {
+        background: transparent;
+        color: var(--text);
+        border: 1px solid var(--stroke);
+        box-shadow: none;
+      }
+      .btn.ghost:hover {
+        border-color: #2f333a;
+      }
+
+      .hero-img {
+        position: relative;
+        border-radius: var(--radius);
+        overflow: hidden;
+        background: linear-gradient(
+            160deg,
+            rgba(255, 26, 43, 0.2),
+            transparent 30%
+          ),
+          #0e0e12;
+        border: 1px solid var(--stroke);
+      }
+      .hero-img img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 4/3;
+      }
+      .sticker {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+        display: flex;
+        align-items: center;
+        gap: 0.6rem;
+        padding: 0.6rem 0.75rem;
+        background: rgba(0, 0, 0, 0.5);
+        border: 1px solid var(--stroke);
+        border-radius: 14px;
+        backdrop-filter: blur(6px);
+      }
+
+      @media (max-width: 980px) {
+        .hero .wrap {
+          grid-template-columns: 1fr;
+          padding: 2rem 0;
+        }
+        .hero-img {
+          order: -1;
+        }
+      }
+
+      /* Highlights */
+      .highlights {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 1rem;
+        margin: 1.5rem 0 0;
+      }
+      .chip {
+        padding: 0.7rem 0.9rem;
+        border-radius: 999px;
+        border: 1px solid var(--stroke);
+        color: var(--muted);
+        background: #0f0f12;
+        text-align: center;
+        font-weight: 600;
+      }
+      @media (max-width: 800px) {
+        .highlights {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      /* Section */
+      .section {
+        padding: 2.6rem 0;
+      }
+      .section h2 {
+        margin: 0 0 1rem;
+        font-size: clamp(1.25rem, 2vw + 0.6rem, 2rem);
+      }
+      .section .sub {
+        color: var(--muted);
+      }
+
+      /* Products */
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 1rem;
+      }
+      @media (max-width: 1100px) {
+        .grid {
+          grid-template-columns: repeat(3, 1fr);
+        }
+      }
+      @media (max-width: 800px) {
+        .grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 520px) {
+        .grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .card {
+        background: linear-gradient(180deg, #14161a, #101115);
+        border: 1px solid var(--stroke);
+        border-radius: 16px;
+        overflow: hidden;
+        position: relative;
+      }
+      .thumb {
+        position: relative;
+        background: #0e0e12;
+      }
+      .thumb img {
+        width: 100%;
+        height: 260px;
+        object-fit: cover;
+      }
+      .pill {
+        position: absolute;
+        top: 0.75rem;
+        left: 0.75rem;
+        padding: 0.3rem 0.55rem;
+        border-radius: 999px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        background: rgba(255, 26, 43, 0.14);
+        color: #ff8b94;
+        border: 1px solid rgba(255, 26, 43, 0.25);
+      }
+      .content {
+        padding: 1rem;
+      }
+      .title {
+        font-weight: 700;
+      }
+      .price {
+        margin-top: 0.35rem;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .price del {
+        color: #7b8088;
+      }
+      .price .new {
+        color: #fff;
+      }
+      .add {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.5rem;
+      }
+      .add .btn {
+        flex: 1;
+      }
+
+      /* Banners */
+      .banners {
+        display: grid;
+        grid-template-columns: 2fr 1fr;
+        gap: 1rem;
+      }
+      .banner {
+        position: relative;
+        border-radius: 18px;
+        overflow: hidden;
+        border: 1px solid var(--stroke);
+      }
+      .banner img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        aspect-ratio: 16/9;
+      }
+      .banner .overlay {
+        position: absolute;
+        inset: 0;
+        background: linear-gradient(0deg, rgba(0, 0, 0, 0.55), transparent 50%);
+      }
+      .banner .info {
+        position: absolute;
+        left: 1rem;
+        bottom: 1rem;
+      }
+      .banner h3 {
+        margin: 0.2rem 0;
+        font-size: 1.6rem;
+      }
+      @media (max-width: 900px) {
+        .banners {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Marquee */
+      .marquee {
+        overflow: hidden;
+        border-block: 1px solid var(--stroke);
+        background: #0e0f12;
+      }
+      .marquee .track {
+        display: flex;
+        gap: 2rem;
+        padding: 1rem 0;
+        animation: scroll 24s linear infinite;
+      }
+      .marquee span {
+        white-space: nowrap;
+        font-weight: 800;
+        letter-spacing: 0.8px;
+        color: #d6d9df;
+      }
+      @keyframes scroll {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* Newsletter */
+      .news {
+        display: grid;
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 1rem;
+        background: linear-gradient(180deg, #14161a, #0f1013);
+        border: 1px solid var(--stroke);
+        border-radius: 18px;
+        padding: 1.4rem;
+      }
+      .news p {
+        color: #c7cbd2;
+      }
+      .news form {
+        display: flex;
+        gap: 0.6rem;
+        margin-top: 0.6rem;
+      }
+      .news input {
+        flex: 1;
+        padding: 0.85rem 1rem;
+        border-radius: 14px;
+        background: #0f0f12;
+        border: 1px solid var(--stroke);
+        color: var(--text);
+      }
+      @media (max-width: 900px) {
+        .news {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      /* Footer */
+      footer {
+        margin-top: 3rem;
+        padding: 2rem 0 3rem;
+        border-top: 1px solid var(--stroke);
+        background: radial-gradient(
+          600px 200px at 10% 0%,
+          rgba(255, 26, 43, 0.1),
+          transparent 50%
+        );
+      }
+      .foot {
+        display: grid;
+        grid-template-columns: 2fr repeat(3, 1fr);
+        gap: 1.5rem;
+      }
+      .foot small {
+        color: var(--muted);
+      }
+      .foot h4 {
+        margin: 0.4rem 0 1rem;
+      }
+      .foot a {
+        display: block;
+        padding: 0.35rem 0;
+        color: #cdd1d7;
+      }
+      .copyright {
+        margin-top: 1.2rem;
+        color: var(--muted);
+      }
+      @media (max-width: 900px) {
+        .foot {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media (max-width: 560px) {
+        .foot {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <input type="checkbox" id="menu-toggle" hidden />
+
+    <div class="topbar">
+      <span>🚚</span>
+      <div>Бесплатная доставка от 499 000 UZS</div>
+      <small>+ возврат в течение 14 дней</small>
+    </div>
+
+    <header>
+      <div class="container nav">
+        <a class="logo" href="#">
+          <span class="mark" aria-hidden="true"></span>
+          <span>LI‑NING</span>
+        </a>
+
+        <nav class="navlinks" aria-label="Основная навигация">
+          <a href="#">Мужчинам</a>
+          <a href="#">Женщинам</a>
+          <a href="#">Детям</a>
+          <a href="#">Виды спорта</a>
+          <a href="#">Новинки</a>
+          <a href="#" style="color: var(--brand)">Sale</a>
+        </nav>
+
+        <label
+          for="menu-toggle"
+          class="iconbtn hamburger"
+          aria-label="Открыть меню"
+        >
+          <!-- burger -->
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M3 6h18M3 12h18M3 18h18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </label>
+
+        <div class="search" role="search">
+          <input
+            type="search"
+            placeholder="Поиск: кроссовки, футболки, аксессуары…"
+            aria-label="Поиск по сайту"
+          />
+          <svg
+            width="20"
+            height="20"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M21 21l-4.35-4.35M10.5 18a7.5 7.5 0 1 1 0-15 7.5 7.5 0 0 1 0 15Z"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </div>
+
+        <div class="icons">
+          <button class="iconbtn" aria-label="Войти">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm8 10a8 8 0 1 0-16 0"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+            </svg>
+          </button>
+          <button class="iconbtn" aria-label="Корзина">
+            <svg
+              width="18"
+              height="18"
+              viewBox="0 0 24 24"
+              fill="none"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <path
+                d="M6 6h15l-1.5 9h-12L6 6Zm0 0L5 3H3"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <circle cx="9" cy="21" r="1.5" fill="currentColor" />
+              <circle cx="18" cy="21" r="1.5" fill="currentColor" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Mobile drawer -->
+    <aside class="drawer" aria-hidden="true">
+      <div class="head">
+        <div class="logo"><span class="mark"></span><span>LI‑NING</span></div>
+        <label for="menu-toggle" class="iconbtn" aria-label="Закрыть меню">
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M6 6l12 12M18 6 6 18"
+              stroke="currentColor"
+              stroke-width="2"
+              stroke-linecap="round"
+            />
+          </svg>
+        </label>
+      </div>
+      <nav>
+        <a href="#">Мужчинам</a>
+        <a href="#">Женщинам</a>
+        <a href="#">Детям</a>
+        <a href="#">Виды спорта</a>
+        <a href="#">Новинки</a>
+        <a href="#" style="color: #ff8b94">Sale</a>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="hero">
+        <div class="container wrap">
+          <div>
+            <span class="badge">Новая коллекция · Осень/Зима</span>
+            <h1 class="h1">Лёгкость движения. Сила стиля.</h1>
+            <p class="lead">
+              Кроссовки, одежда и экипировка Li‑Ning для бега, баскетбола и
+              повседневной жизни. Дышащие материалы, точная посадка и фирменный
+              комфорт.
+            </p>
+            <div class="cta">
+              <a class="btn" href="#shop">Купить сейчас</a>
+              <a class="btn ghost" href="#new">Смотреть новинки</a>
+            </div>
+            <div class="highlights">
+              <div class="chip">✔ Официальный магазин</div>
+              <div class="chip">⚡ Быстрая доставка</div>
+              <div class="chip">↺ 14 дней на возврат</div>
+              <div class="chip">★ Гарантия 12 мес.</div>
+            </div>
+          </div>
+          <div class="hero-img">
+            <img
+              src="./7408773018.jpg"
+              alt="Li‑Ning кроссовки — геройский баннер"
+            />
+            <div class="sticker">
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                xmlns="http://www.w3.org/2000/svg"
+              >
+                <path
+                  d="M5 12l4 4L19 6"
+                  stroke="#00e676"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                />
+              </svg>
+              <span>Новинка недели</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="shop" class="section container">
+        <h2>Топ‑товары</h2>
+        <div class="sub">Популярные модели по спеццене — не пропустите!</div>
+        <div class="grid" style="margin-top: 1.2rem">
+          <!-- Card 1 -->
+          <article class="card">
+            <div class="thumb">
+              <span class="pill">‑20%</span>
+              <img src="./img.jpg" alt="Кроссовки Li‑Ning Running Pro" />
+            </div>
+            <div class="content">
+              <div class="title">Сланцы Sports Style</div>
+              <div class="price">
+                <span class="new">799 000 UZS</span> <del>999 000</del>
+              </div>
+              <div class="add">
+                <a class="btn" href="#">В корзину</a>
+                <a class="btn ghost" href="#">Подробнее</a>
+              </div>
+            </div>
+          </article>
+          <!-- Card 2 -->
+          <article class="card">
+            <div class="thumb">
+              <img src="./img2.jpg" alt="Баскетбольные кроссовки Li‑Ning" />
+            </div>
+            <div class="content">
+              <div class="title">Li-Ning <br />беговые кроссовки Shadow 2</div>
+              <div class="price"><span class="new">1 199 000 UZS</span></div>
+              <div class="add">
+                <a class="btn" href="#">В корзину</a>
+                <a class="btn ghost" href="#">Подробнее</a>
+              </div>
+            </div>
+          </article>
+          <!-- Card 3 -->
+          <article class="card">
+            <div class="thumb">
+              <span class="pill">New</span>
+              <img
+                src="./img3.jpg"
+                alt="Li-Ning
+Баскетбольные кроссовки LNBB"
+              />
+            </div>
+            <div class="content">
+              <div class="title">Li-Ning <br> Баскетбольные кроссовки LNBB</div>
+              <div class="price"><span class="new">1 399 000 UZS</span></div>
+              <div class="add">
+                <a class="btn" href="#">В корзину</a>
+                <a class="btn ghost" href="#">Подробнее</a>
+              </div>
+            </div>
+          </article>
+          <!-- Card 4 -->
+          <article class="card">
+            <div class="thumb">
+              <img
+                src="./img4.jpg"
+                alt="Костюм Li‑Ning"
+              />
+            </div>
+            <div class="content">
+              <div class="title">Li-Ning <br>беговые кроссовки PROFESSIONAL RUNNING</div>
+              <div class="price"><span class="new">899 000 UZS</span></div>
+              <div class="add">
+                <a class="btn" href="#">В корзину</a>
+                <a class="btn ghost" href="#">Подробнее</a>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="container section banners">
+        <a class="banner" href="#new">
+          <img
+            src="card.png"
+            alt="Мужская коллекция"
+          />
+          <div class="overlay"></div>
+          <div class="info">
+            <span class="badge">Мужская линия</span>
+            <h3>Сильный образ — каждый день</h3>
+            <br />
+            <a class="btn" href="#">Смотреть</a>
+          </div>
+        </a>
+        <a class="banner" href="#women">
+          <img
+            src="./2022.05.26-badmintonika-li-ning-main.jpg"
+            alt="коллекция"
+          />
+          <div class="overlay"></div>
+          <div class="info">
+            <span class="badge">комфорт</span>
+            <h3>Минимализм и комфорт</h3>
+            <br />
+            <a class="btn" href="#">Исследовать</a>
+          </div>
+        </a>
+      </section>
+
+      <section class="marquee" aria-label="скролл‑лента">
+        <div class="track">
+          <span
+            >LI‑NING PERFORMANCE · БЕГ · БАСКЕТБОЛ · FITNESS · URBAN ·
+          </span>
+          <span
+            >LI‑NING PERFORMANCE · БЕГ · БАСКЕТБОЛ · FITNESS · URBAN ·
+          </span>
+        </div>
+      </section>
+
+      <section class="container section">
+        <div class="news">
+          <div>
+            <h2>Подпишитесь на новости</h2>
+            <p>
+              Скидка 10% на первый заказ. Отпишемся в один клик — никаких
+              спам‑рассылок.
+            </p>
+            <form action="#" method="post" onsubmit="return false">
+              <input type="email" placeholder="Ваш e‑mail" required />
+              <button class="btn" type="submit">Получить скидку</button>
+            </form>
+          </div>
+          <img
+            src="./images (3).jpeg"
+            alt="Спортивный стиль"
+            style="border-radius: 12px; border: 1px solid var(--stroke)"
+          />
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="container foot">
+        <div>
+          <div class="logo"><span class="mark"></span><span>LI‑NING</span></div>
+          <p class="copyright">
+            © 2025 Li‑Ning Uzbekistan. Все права защищены.
+          </p>
+          <small
+            >Цены и наличие товаров могут отличаться. Изображения —
+            placeholders.</small
+          >
+        </div>
+        <div>
+          <h4>Покупателям</h4>
+          <a href="#">Доставка</a>
+          <a href="#">Оплата</a>
+          <a href="#">Возврат</a>
+          <a href="#">Размерная сетка</a>
+        </div>
+        <div>
+          <h4>Компания</h4>
+          <a href="#">О бренде</a>
+          <a href="#">Магазины</a>
+          <a href="#">Партнёрам</a>
+          <a href="#">Контакты</a>
+        </div>
+        <div>
+          <h4>Мы в соцсетях</h4>
+          <a href="https://www.instagram.com/one_style_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Instagram</a>
+          <a href="https://www.instagram.com/one_style_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Telegram</a>
+          <a href="https://www.instagram.com/one_style_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">YouTube</a>
+          <a href="https://www.instagram.com/one_style_7?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==">Facebook</a>
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
